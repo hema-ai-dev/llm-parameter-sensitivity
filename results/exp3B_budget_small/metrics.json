@@ -1,0 +1,14 @@
+{
+  "exp_name": "exp3B_budget_small",
+  "proxy": "grad_norm",
+  "coarse_to_fine": false,
+  "calibrate": true,
+  "fusion_alpha": 0.5,
+  "spearman": 0.5034965034962118,
+  "recall@3": 0.6666666666666666,
+  "ndcg@3": 0.47909091485964744,
+  "recall@5": 0.8,
+  "ndcg@5": 0.6599219985831629,
+  "recall@8": 0.625,
+  "ndcg@8": 0.6722960614433382
+}

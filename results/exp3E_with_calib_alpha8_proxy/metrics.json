@@ -1,0 +1,14 @@
+{
+  "exp_name": "exp3E_with_calib_alpha8_proxy",
+  "proxy": "grad_norm",
+  "coarse_to_fine": false,
+  "calibrate": true,
+  "fusion_alpha": 0.8,
+  "spearman": 0.5104895104892148,
+  "recall@3": 0.6666666666666666,
+  "ndcg@3": 0.22686868558670953,
+  "recall@5": 0.8,
+  "ndcg@5": 0.5790184504438148,
+  "recall@8": 0.625,
+  "ndcg@8": 0.5898381865455501
+}

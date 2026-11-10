@@ -1,0 +1,7 @@
+unit,unit_type,unit_id,calib_metric,calib_score,calib_perturb_type,calib_epsilon,calib_rank
+block:3,block,3,delta_ppl,0.21969092563176673,additive,0.0001,1
+block:2,block,2,delta_ppl,-0.2176602846195692,additive,0.0001,2
+block:0,block,0,delta_ppl,-0.6717970678905658,additive,0.0001,3
+block:11,block,11,delta_ppl,-2.4169683170678127,additive,0.0001,4
+block:1,block,1,delta_ppl,-3.040939821285747,additive,0.0001,5
+embedding:0,embedding,0,delta_ppl,-49.58787331623216,additive,0.0001,6

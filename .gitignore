@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.idea/
+*.log
+logs/
+models/
+.ipynb_checkpoints/

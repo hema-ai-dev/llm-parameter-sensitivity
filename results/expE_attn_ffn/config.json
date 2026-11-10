@@ -1,0 +1,13 @@
+{
+  "exp_name": "expE_attn_ffn",
+  "subset_path": "data/wikitext2_val1000_gpt2.pt",
+  "device": "auto",
+  "batch_size": 8,
+  "model_dir": "/data/home/scvj317/llm_sensitivity/models/gpt2_small",
+  "tokenizer_dir": "/data/home/scvj317/llm_sensitivity/models/gpt2_small",
+  "units": "block_attn:0-11,block_ffn:0-11",
+  "perturb_types": "additive,scaling",
+  "epsilons": "1e-4,1e-3",
+  "runs": 5,
+  "topk_js": 50
+}
