@@ -1,0 +1,14 @@
+{
+  "exp_name": "exp3C_stageB_fine_attn_ffn_eval",
+  "proxy": "grad_norm",
+  "coarse_to_fine": false,
+  "calibrate": false,
+  "fusion_alpha": 0.5,
+  "spearman": -0.3095238095235393,
+  "recall@3": 0.6666666666666666,
+  "ndcg@3": 0.2661616193664708,
+  "recall@5": 0.4,
+  "ndcg@5": 0.3176840784407407,
+  "recall@8": 1.0,
+  "ndcg@8": 0.5833067350152187
+}

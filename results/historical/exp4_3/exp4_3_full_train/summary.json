@@ -1,0 +1,27 @@
+{
+  "exp_name": "exp4_3_full_train",
+  "strategy": "none",
+  "freeze_ratio": 0.5,
+  "seed": 0,
+  "train_samples": 2000,
+  "eval_samples": 500,
+  "max_length": 128,
+  "lr": 5e-05,
+  "epochs": 1,
+  "batch_train": 2,
+  "batch_eval": 2,
+  "grad_accum": 8,
+  "total_params": 124439808,
+  "trainable_params": 124439808,
+  "trainable_ratio": 1.0,
+  "frozen_units": [],
+  "train_runtime_sec": 21.41253399848938,
+  "eval_loss": 2.0334088259637357,
+  "eval_ppl": 7.640085742560877,
+  "train_logs": {
+    "epoch_1": {
+      "train_steps": 125,
+      "train_loss": 2.440023276746273
+    }
+  }
+}

@@ -1,8 +1,0 @@
-{
-  "exp_name": "exp3C_coarse_to_fine_fine_eval",
-  "proxy": "grad_norm",
-  "coarse_to_fine": true,
-  "calibrate": false,
-  "fusion_alpha": 0.5,
-  "warning": "Too few common units between final and truth to compute stable metrics."
-}

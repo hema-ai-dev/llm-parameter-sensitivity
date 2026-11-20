@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-parameter-sensitivity"
+version = "0.1.0"
+description = "GPT-2 parameter perturbation and gradient proxy sensitivity experiments"
+requires-python = ">=3.10"
+authors = [{name = "马赫"}]
+dependencies = []
+
+[project.optional-dependencies]
+experiments = ["torch>=2.6,<3", "transformers==4.57.2", "datasets==4.4.1"]
+plots = ["matplotlib>=3.8,<4"]
+
+[project.scripts]
+llm-sensitivity = "llm_sensitivity.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

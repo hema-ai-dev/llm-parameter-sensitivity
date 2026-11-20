@@ -1,2 +1,0 @@
-﻿exp_name,proxy,spearman,recall@3,ndcg@3,recall@5,ndcg@5,recall@8,ndcg@8
-exp3C_stageB_fine_attn_ffn_eval,grad_norm,-0.3095238095235393,0.6666666666666666,0.2661616193664708,0.4,0.3176840784407407,1.0,0.5833067350152187

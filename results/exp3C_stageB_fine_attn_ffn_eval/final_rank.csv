@@ -1,9 +1,0 @@
-unit,unit_type,unit_id,proxy,proxy_score,proxy_rank,calib_rank,fused_score,final_rank
-block_attn:0,block_attn,0,grad_norm,7.146928188789184,1,,-1.0,1
-block_ffn:2,block_ffn,2,grad_norm,4.027097963721632,2,,-2.0,2
-block_ffn:0,block_ffn,0,grad_norm,3.501577719235442,3,,-3.0,3
-block_attn:2,block_attn,2,grad_norm,3.2895668004385863,4,,-4.0,4
-block_ffn:1,block_ffn,1,grad_norm,3.1043493315648987,5,,-5.0,5
-block_attn:1,block_attn,1,grad_norm,2.83349941417618,6,,-6.0,6
-block_attn:11,block_attn,11,grad_norm,1.945565489974554,7,,-7.0,7
-block_ffn:11,block_ffn,11,grad_norm,1.7302531846118452,8,,-8.0,8

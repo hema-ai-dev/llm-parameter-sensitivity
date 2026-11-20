@@ -1,0 +1,359 @@
+[
+  {
+    "source_relative": "LLM/results/exp3A_proxy_gradnorm/final_rank.csv",
+    "export_relative": "results/historical/exp3A_proxy_gradnorm/final_rank.csv",
+    "source_sha256": "526d33de8a1b41570dd407d243d54dbdece0cbc5913c459fe5ad5b44a8eb9b3e",
+    "export_sha256": "ee6045918675bce533639f8b3f0aadea86a821a51ae0870023714f1d7bb755cd",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3A_proxy_gradnorm/metrics.json",
+    "export_relative": "results/historical/exp3A_proxy_gradnorm/metrics.json",
+    "source_sha256": "c82437e2a9db5f2fd0b2ffdb0cd3a781efa760d7fd39fe5edf478351e24512b8",
+    "export_sha256": "fe52e74252b1ce6901d1d9259d7e4eb712a1c764404ae796693cd83fd621e18e",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3A_proxy_gradnorm/proxy_scores.csv",
+    "export_relative": "results/historical/exp3A_proxy_gradnorm/proxy_scores.csv",
+    "source_sha256": "58cb02291ebf826e28745c4e293a6c62391e9e246a721b5b0f776936b84ac8dc",
+    "export_sha256": "b97e9950d1d2477f8bb6d8fa6f65201290d65e6fbe4cfda6e1e2a2e6268dc7b9",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3A_proxy_linear/final_rank.csv",
+    "export_relative": "results/historical/exp3A_proxy_linear/final_rank.csv",
+    "source_sha256": "ea59da582655124bfb7a73a7381d5496d274e7c5710f18440f1a6373e62b52a0",
+    "export_sha256": "c225d15eb26c039108ffc81a088cd973f85b79c025cb373d3648c4d1a650adf6",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3A_proxy_linear/metrics.json",
+    "export_relative": "results/historical/exp3A_proxy_linear/metrics.json",
+    "source_sha256": "4cfdc9458eaf91c147caa833178c07cb3be8455be1ee743254206525aa5e720b",
+    "export_sha256": "d6ccd16ab09c69f6ed277c7d78e0fb8fa31b77c0c3bfe16d1080de2641b106a5",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3A_proxy_linear/proxy_scores.csv",
+    "export_relative": "results/historical/exp3A_proxy_linear/proxy_scores.csv",
+    "source_sha256": "46c4733f5971792cb387ed3346681e97a8d7fb8245568c7a844c05f5aa31b617",
+    "export_sha256": "7c0d46d59ac163d71ff919ad5000d58458989a3cff73b55cbe2868a7a8614d15",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3A_report/exp3A_metrics_summary.json",
+    "export_relative": "results/historical/exp3A_report/exp3A_metrics_summary.json",
+    "source_sha256": "7c86da05dd3045f5e6cf0e1952e408711399463186e5daeecdb827c6496eba6a",
+    "export_sha256": "c16a4fad48f5d1d58fc19074647265577eb1fa0e9273b639f8cf247f91ec9aec",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3A_report/table_3_1_exp3A.csv",
+    "export_relative": "results/historical/exp3A_report/table_3_1_exp3A.csv",
+    "source_sha256": "cf569d44a2758e48842c7b8b704412c34190afc275b98ffd08c6b8a47c582a35",
+    "export_sha256": "9b867bdd49cbb328209f0989afbd91f52f648b60697bf97a7dd26ca91260b9e2",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3B_budget_big/calib_scores.csv",
+    "export_relative": "results/historical/exp3B_budget_big/calib_scores.csv",
+    "source_sha256": "b5240b14995d01dd3d8b0df2a8a0d724efbc0de6ae5ec71b44aa37237d75a0ba",
+    "export_sha256": "56e24d08f4488ffe1fed636de67fc0e78dd96ffbc13228e1591039e75e31d779",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3B_budget_big/final_rank.csv",
+    "export_relative": "results/historical/exp3B_budget_big/final_rank.csv",
+    "source_sha256": "71eb07a91f37995fcd5c1d37e877f5bc28dcb39348900a3713506226fbc67cbf",
+    "export_sha256": "91adde10dcef06b7af8e0b66f71142fdb773b1cfdb9321f2ea9fc92b00705194",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3B_budget_big/metrics.json",
+    "export_relative": "results/historical/exp3B_budget_big/metrics.json",
+    "source_sha256": "5d1efc03601e2e92c1db8f50d7a57cf40c8d31be0564fa8d0722f89f834ee2e9",
+    "export_sha256": "7ee7d732226a8cc6f80eb56e9634c34c58b9e0c97d585cc2fef0b774c199d8a2",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3B_budget_big/proxy_scores.csv",
+    "export_relative": "results/historical/exp3B_budget_big/proxy_scores.csv",
+    "source_sha256": "01211beea4616f0eb36f7f9b4c374b9e30b77d1246144c000cdf515a5bc17bad",
+    "export_sha256": "a0684f8109b911d65cfbde562c931eb83092d1c3da18470120e1fe499db2f38e",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3B_budget_small/calib_scores.csv",
+    "export_relative": "results/historical/exp3B_budget_small/calib_scores.csv",
+    "source_sha256": "bf3ce4652b81c4df5d3de9ad79f380cd98e2f9b82936f17d71aee3159a47856d",
+    "export_sha256": "e2419397593f90dbb6f7f18169a0d4350d8611e67131e33a9640f2f24763d2a7",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3B_budget_small/final_rank.csv",
+    "export_relative": "results/historical/exp3B_budget_small/final_rank.csv",
+    "source_sha256": "4529db76b12b2d6c4891f44b4b0d1bcd4ae74c96880fd70f6adcb982cc5fd257",
+    "export_sha256": "a706d956e2eeca23d65555a578e82a2d5548f13c189d3b4519f357b7d58bada6",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3B_budget_small/metrics.json",
+    "export_relative": "results/historical/exp3B_budget_small/metrics.json",
+    "source_sha256": "0c2105ce7f8c110dfa0af57451550fee18760cb3944ea206357af75abef1f9a3",
+    "export_sha256": "1c407f5a54da4f73a98ea4968804cf40037529c58ec93567eea15ab8cac64ebf",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3B_budget_small/proxy_scores.csv",
+    "export_relative": "results/historical/exp3B_budget_small/proxy_scores.csv",
+    "source_sha256": "71d68bf256d20c69cdae5159e28c79ceb2f1b37a2114d3a6fe19b86c15882b0a",
+    "export_sha256": "140e65d5898ccbb154f1401f92af6308c6d21e7c1874f31e48e48a9536526dc9",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3B_report/exp3B_metrics_summary.json",
+    "export_relative": "results/historical/exp3B_report/exp3B_metrics_summary.json",
+    "source_sha256": "66e9650821a641e03a2fa6c856fc620f2baeb7b3bbd90a37d11cfc88ec0891d4",
+    "export_sha256": "4154fa978c218e6f91e43819c42257e40fa9573dfdac7e5064352f991bacccc8",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3B_report/table_3_2_exp3B_budget_curve.csv",
+    "export_relative": "results/historical/exp3B_report/table_3_2_exp3B_budget_curve.csv",
+    "source_sha256": "33a3614947f3d34db4c7b18d912af6208ae2e8599746c711b3e5a3d8cd13e021",
+    "export_sha256": "6090feec69f36fbdd4b95ba7a88880ad2278086c6c32a157734c532e2f2f1513",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3C_coarse_to_fine_fine_eval/final_rank.csv",
+    "export_relative": "results/historical/exp3C_coarse_to_fine_fine_eval/final_rank.csv",
+    "source_sha256": "2a15c3af4daaaf5d48fe902a76a4acd61523af6ef48962e02da427fd20efc0a0",
+    "export_sha256": "36ba7909435466d9b62b975bafb145da3e7cd833bc017331dd0da4bb14649645",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3C_coarse_to_fine_fine_eval/metrics.json",
+    "export_relative": "results/historical/exp3C_coarse_to_fine_fine_eval/metrics.json",
+    "source_sha256": "2f82758d2b48e207c750352e1777dee5d00ff8ede32c6ba1b1f2b8aa2bcde509",
+    "export_sha256": "e5d5b7c47ad451960f6c7e63e3023793726fcad129d9e871b3d49641d979b385",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3C_coarse_to_fine_fine_eval/proxy_scores.csv",
+    "export_relative": "results/historical/exp3C_coarse_to_fine_fine_eval/proxy_scores.csv",
+    "source_sha256": "eea99b0d9b7ec39602b93bcd7c3966e3a637765eceb3a073a4f09235550b497d",
+    "export_sha256": "fa7069059c04f9c20c1da6b397849abc975d62af8099c7c9f6ded67c765688d4",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3C_report/table_3_4_exp3C_stageB_metrics.csv",
+    "export_relative": "results/historical/exp3C_report/table_3_4_exp3C_stageB_metrics.csv",
+    "source_sha256": "6c926719f4643db8c9793ab1a1edd709881a632c2906338fbc91d683d394ce0c",
+    "export_sha256": "81ab99a2884ea615f365f7b8bade3549857a7703f6aaec97e9c419e01fafea7e",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3C_stageB_fine_attn_ffn_eval/final_rank.csv",
+    "export_relative": "results/historical/exp3C_stageB_fine_attn_ffn_eval/final_rank.csv",
+    "source_sha256": "95fe86613c5193fa68fef2d3496260e65685a8ea9465ad75580ba5c1e04e9edd",
+    "export_sha256": "15c71387c1008d181456b0f78f5897ad21c6ed6f103194fc79b0451e6069ba2e",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3C_stageB_fine_attn_ffn_eval/metrics.json",
+    "export_relative": "results/historical/exp3C_stageB_fine_attn_ffn_eval/metrics.json",
+    "source_sha256": "e2012999f86aac570eda7d2b0228b3d62a9e61f1bf9c55cf4d7cc4b606330a1c",
+    "export_sha256": "f31a57b96692b9b416d4083e33dabe3c6dbe0244fbcafd8fbadaafc634a4a60c",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3C_stageB_fine_attn_ffn_eval/proxy_scores.csv",
+    "export_relative": "results/historical/exp3C_stageB_fine_attn_ffn_eval/proxy_scores.csv",
+    "source_sha256": "d874e8fb783f525ad82f596f26093c69899cca87f7e591d1405089ecd36e40f2",
+    "export_sha256": "35890bad2063095ae696b04961d3cb1e1013f9dfeb3e5b207b05e884f6cd0554",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3D_report/table_3_5_exp3D_transfer_summary.csv",
+    "export_relative": "results/historical/exp3D_report/table_3_5_exp3D_transfer_summary.csv",
+    "source_sha256": "5aad78c0dfb0c4418c15db17636899d795e62cb708a8a21deacc937f03d5a874",
+    "export_sha256": "98221656de6be5b41ed6dcc8036eb9e68a6087b0dae394248e616e98a57521b5",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3D_transfer_val1000_ref/final_rank.csv",
+    "export_relative": "results/historical/exp3D_transfer_val1000_ref/final_rank.csv",
+    "source_sha256": "c13a7d4a3563c3264b39c8ad9ce197033e150363b06183ecec66fc230c233749",
+    "export_sha256": "184009d8123b560f8eef3d14922e1935999748d3c7977fd47e5b69ffdd871124",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3D_transfer_val1000_ref/metrics.json",
+    "export_relative": "results/historical/exp3D_transfer_val1000_ref/metrics.json",
+    "source_sha256": "d730409620c16b45465fbdb1c3e872d1daa19eaed71eae1bf1c9dca191910713",
+    "export_sha256": "fb562f806d8a4f58f8b43c447c2d1bc79dd0d569c2d6318ba88393b13d7f8a57",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3D_transfer_val1000_ref/proxy_scores.csv",
+    "export_relative": "results/historical/exp3D_transfer_val1000_ref/proxy_scores.csv",
+    "source_sha256": "00f69d92d01f7add1856d4ffe441fd52fd1a0e8a32fe8f7b1e1bc8f81cd46762",
+    "export_sha256": "c3a35f42de3b2e375b788bf755fc5810e7d65f78803769a21ad43b61bbab0ec7",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3D_transfer_val200_ref/final_rank.csv",
+    "export_relative": "results/historical/exp3D_transfer_val200_ref/final_rank.csv",
+    "source_sha256": "adb87381ed0b2b46c724b3bbba8f1baacf0691a678abb2bb6f94e7bdbd49d066",
+    "export_sha256": "41c62c88a32563a9669cf073911f13c183ba576949479352d0b9663ad7daae38",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3D_transfer_val200_ref/metrics.json",
+    "export_relative": "results/historical/exp3D_transfer_val200_ref/metrics.json",
+    "source_sha256": "523f500f92dd849b5add2e314d45cd462b30ba82f6d785d95fee938d2335012d",
+    "export_sha256": "5e2a81cb2f7d696f2d883f16c81b335757e1d6556440b65ebfbc9990adc4d47a",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3D_transfer_val200_ref/proxy_scores.csv",
+    "export_relative": "results/historical/exp3D_transfer_val200_ref/proxy_scores.csv",
+    "source_sha256": "f1ad3f3a2b2467ee5e65d9935c54b15cf7a7590d4f42d2a12be38a7920c5c7eb",
+    "export_sha256": "193fa3817d5ad0a1872dd4cd449101f648b5ce2155f2425b856b6ffbd00a9599",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3E_report/table_3_3_exp3E_alpha_sweep.csv",
+    "export_relative": "results/historical/exp3E_report/table_3_3_exp3E_alpha_sweep.csv",
+    "source_sha256": "3e55ea84caa5da940c40e735a71e05c2f95bcffa16d32fd845d890335f104b9d",
+    "export_sha256": "02d659328826f2e891dffd2f7e73215f885d3a83f7a74b35514888fa2613baa5",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3E_with_calib/calib_scores.csv",
+    "export_relative": "results/historical/exp3E_with_calib/calib_scores.csv",
+    "source_sha256": "d339e9e0abf2211c388abb20515141037a763e0c101b81eaa303a3693639edd4",
+    "export_sha256": "a2a8c86a94585b362e5a6f5763ea56ff70d2ff614976c75c82617d7a6aaf8f07",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3E_with_calib/final_rank.csv",
+    "export_relative": "results/historical/exp3E_with_calib/final_rank.csv",
+    "source_sha256": "8f3707979387ef2b6d3885a5a3a996d1931eb8842803319db659bd8a57d2b659",
+    "export_sha256": "a2ad6636acaefd9c43c893bef00f9b79c337f07b48f832b2b51d7c8c9603629b",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3E_with_calib/metrics.json",
+    "export_relative": "results/historical/exp3E_with_calib/metrics.json",
+    "source_sha256": "b8a54f92eade4f03f56da5e4964cd3225c90d91fc4b016121f1c2a1cf35fdb52",
+    "export_sha256": "d0ee9ed2ed577842481cba300d5b6d88488d1b627c5ddc0fcff6b431c5057f93",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3E_with_calib/proxy_scores.csv",
+    "export_relative": "results/historical/exp3E_with_calib/proxy_scores.csv",
+    "source_sha256": "0d05d87441dab2a4acbdea4d579c6e00c662c004b717cd33962a3e90d9a7f9ca",
+    "export_sha256": "5a482c2b646a2eabd2bf4ee50cca1753ee634e48cee8ac1c156cba9895e49df5",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3E_with_calib_alpha2_calib/calib_scores.csv",
+    "export_relative": "results/historical/exp3E_with_calib_alpha2_calib/calib_scores.csv",
+    "source_sha256": "a73c02369f94df0fe7603b382b628e80157d2aa623e9ec18bcf8de79bc920028",
+    "export_sha256": "79d70b89071db02f852ac61e3f57f1df5ad05277e29d3f87b01314e347a9c05d",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3E_with_calib_alpha2_calib/final_rank.csv",
+    "export_relative": "results/historical/exp3E_with_calib_alpha2_calib/final_rank.csv",
+    "source_sha256": "1a401c50465a4464d6fbc1b2d5b9f2da6af735a7117766980fc97283e6447b2e",
+    "export_sha256": "ae864d28e79e2ef3d66fcde3791eeea109ed3dc7845ab51db6e870cba438871e",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3E_with_calib_alpha2_calib/metrics.json",
+    "export_relative": "results/historical/exp3E_with_calib_alpha2_calib/metrics.json",
+    "source_sha256": "1e6e0ce14c33202113e9d1958a37b97fcebdb918618974a80e889ec8c63610a1",
+    "export_sha256": "fc022681ec8242a29ca932300b61d22c3115fceaf4c18687865ff9d10d6d18d8",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3E_with_calib_alpha2_calib/proxy_scores.csv",
+    "export_relative": "results/historical/exp3E_with_calib_alpha2_calib/proxy_scores.csv",
+    "source_sha256": "fea07c69028aad6ea1d8f00a6b53ff1953e22194a007c0d33f3ec6f2d1120d3e",
+    "export_sha256": "7f675c53015afd93352e0bf9e9742a9cf01be5f07e6583c8a7089c1d340154f3",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3E_with_calib_alpha8_proxy/calib_scores.csv",
+    "export_relative": "results/historical/exp3E_with_calib_alpha8_proxy/calib_scores.csv",
+    "source_sha256": "a73c02369f94df0fe7603b382b628e80157d2aa623e9ec18bcf8de79bc920028",
+    "export_sha256": "79d70b89071db02f852ac61e3f57f1df5ad05277e29d3f87b01314e347a9c05d",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3E_with_calib_alpha8_proxy/final_rank.csv",
+    "export_relative": "results/historical/exp3E_with_calib_alpha8_proxy/final_rank.csv",
+    "source_sha256": "e5aab451a4306f3da8cf0be43459ec5075e7f65a374f5c4900ed617b657c1ae7",
+    "export_sha256": "3d10a9d0f7b816c130d725bc8ee4b2a66171a31c3dcc83a34000708c495b4e3e",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3E_with_calib_alpha8_proxy/metrics.json",
+    "export_relative": "results/historical/exp3E_with_calib_alpha8_proxy/metrics.json",
+    "source_sha256": "7887e673b12ecef169a2223a397339d4bc572f44181c503163ade747ad6ebf80",
+    "export_sha256": "57e5e1b3ccfbeaeed6ef649b74ab462c80c665d2c52a00ea9501fc1c0c37383c",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp3E_with_calib_alpha8_proxy/proxy_scores.csv",
+    "export_relative": "results/historical/exp3E_with_calib_alpha8_proxy/proxy_scores.csv",
+    "source_sha256": "a8729a52bb5c5fd0d7081138ea48eda2c3dd8b568419b3a133701c3a3202eb77",
+    "export_sha256": "08d08f0c1a4c38a36afc9bd7e9812ae4a4eb7a0ba6e5a6f85da9fea4793ad4f4",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp4_3/exp4_3_full_train/summary.json",
+    "export_relative": "results/historical/exp4_3/exp4_3_full_train/summary.json",
+    "source_sha256": "667eda9928ae8d956508a97c63584d341f6b6d5f19d1f9ff92f0dbb19a246562",
+    "export_sha256": "567b6571e4f949df7a6d811eb15f8c7e5e0fcd2a6cf86e30eef96db5b0660b71",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp4_3/exp4_3_random_frozen/summary.json",
+    "export_relative": "results/historical/exp4_3/exp4_3_random_frozen/summary.json",
+    "source_sha256": "8b9201e152e18de0099efe1bd74dd381e6ca508565efa24084ff036b699ee0e4",
+    "export_sha256": "0a07863ed56f9f736b3ab7272d5c0f0b814ae2c979f77dce390a976328f01c3f",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/exp4_3/exp4_3_sensitive_frozen/summary.json",
+    "export_relative": "results/historical/exp4_3/exp4_3_sensitive_frozen/summary.json",
+    "source_sha256": "81b64c490be6275b3d8d0f28215f89a5a1ab82c3e7f51fe80dbecbd45c0b984a",
+    "export_sha256": "20e9446416d6f8ead2eb06b1a47eb897f9a625a9708777fb715d91b2ff23e7a4",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/expA_layer_rank/metrics.csv",
+    "export_relative": "results/historical/expA_layer_rank/metrics.csv",
+    "source_sha256": "dd304b266e0ff7911b61910b24f5f0125d2516a969976a2dff954a85a74401da",
+    "export_sha256": "a27a7027f80c5d7eecc005f129c1355bb4bf1e408517b07ddd6c0b6c7eeed204",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/expB_eps_sweep/metrics.csv",
+    "export_relative": "results/historical/expB_eps_sweep/metrics.csv",
+    "source_sha256": "614bc0a6f67f1fcc948b09f09b8fd45a2128327367563a806e295432e55ec7be",
+    "export_sha256": "1c156cc5d4596b9b21d86fb29277b59758bd0a471adb45d9619adf7315242948",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  },
+  {
+    "source_relative": "LLM/results/expE_attn_ffn/metrics.csv",
+    "export_relative": "results/historical/expE_attn_ffn/metrics.csv",
+    "source_sha256": "76c3dcc215fd2c56e4945a9ba46de5bb6542df2fd793e74ba4edc69c9c026765",
+    "export_sha256": "9cc248f153c87949115608bb58915872bab9fa04e44440b6ddcc73aeb343cc03",
+    "changes": "UTF-8 and formatting normalized; machine path columns removed; numeric values preserved"
+  }
+]
