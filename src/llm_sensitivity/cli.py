@@ -70,11 +70,15 @@ def analyze(args):
                         **{k: metrics[k] for k in ["recall@3", "recall@5", "recall@8", "ndcg@3", "ndcg@5", "ndcg@8"]}})
     write_csv(out/"comparison.csv", summary)
     headers = list(summary[0])
-    lines = ["# 历史排序统一口径复算", "", "仅重算已有排序；没有重新运行模型。NDCG采用全候选平均秩的线性增益，与原论文数值不可直接比较。", "",
+    lines = ["# Historical ranking reanalysis", "", "**English** | [简体中文](README.zh-CN.md)", "",
+             "Saved rankings are re-evaluated without rerunning the model. NDCG uses linear gain from full-universe average ranks and is not directly comparable with the thesis values.", "",
              "| "+" | ".join(headers)+" |", "| "+" | ".join(["---"]*len(headers))+" |"]
     for row in summary:
         lines.append("| "+" | ".join(f"{v:.6f}" if isinstance(v, float) else str(v) for v in row.values())+" |")
     (out/"README.md").write_text("\n".join(lines)+"\n", encoding="utf-8")
+    chinese = ["# 历史排序统一口径复算", "", "[English](README.md) | **简体中文**", "",
+               "仅重算已有排序；没有重新运行模型。NDCG采用全候选平均秩的线性增益，与原论文数值不可直接比较。", "", *lines[6:]]
+    (out/"README.zh-CN.md").write_text("\n".join(chinese)+"\n", encoding="utf-8")
     print(f"Re-evaluated {len(summary)} historical rankings -> {out}")
 
 

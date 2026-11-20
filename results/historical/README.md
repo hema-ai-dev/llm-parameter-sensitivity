@@ -1,11 +1,13 @@
-# 历史毕业实验文件
+# Historical thesis experiment files
 
-此目录的数值来自整理前的实验记录，不能视为当前代码重跑结果。原数值保留，机器路径列／字段已移除，文本转为UTF-8。`manifest.json`列出原相对路径、原始与导出SHA-256和转换说明。
+**English** | [简体中文](README.zh-CN.md)
 
-- `expA_layer_rank`：嵌入层／Block的显式扰动测量。
-- `expB_eps_sweep`：扰动幅度扫描。
-- `expE_attn_ffn`：Attention／FFN扰动测量。
-- `exp3A`至`exp3E`：代理、预算、细粒度、子集和校准的历史排序与指标。
-- `exp4_3`：历史冻结训练汇总，仅供探索记录。
+These measurements predate the refactor and are not rerun results from current code. Original numerical values are retained, machine-path fields/columns are removed, and text is UTF-8. `manifest.json` records relative source paths, original/exported SHA-256 hashes, and transformations.
 
-不同实验文件之间有配置和源码版本对应不完整的问题。原指标不一定与当前评价口径相同，详细限制见 [RESULTS.md](../../docs/RESULTS.md)。用于首页的统一复算放在相邻的 `reanalysis` 目录。
+- `expA_layer_rank`: explicit embedding/block perturbation measurements.
+- `expB_eps_sweep`: perturbation-magnitude sweep.
+- `expE_attn_ffn`: attention/FFN perturbation measurements.
+- `exp3A` through `exp3E`: historical proxy, budget, fine-grained, subset, and calibration rankings/metrics.
+- `exp4_3`: historical freezing-training summaries, retained as exploratory records.
+
+The mapping between historical configurations and source versions is incomplete. Original metrics may differ from the current evaluation definition; see [results and limitations](../../docs/RESULTS.md). Reanalysis used by the main README is in the adjacent `reanalysis` directory.

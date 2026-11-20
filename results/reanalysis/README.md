@@ -1,6 +1,8 @@
-# 历史排序统一口径复算
+# Historical ranking reanalysis
 
-仅重算已有排序；没有重新运行模型。NDCG采用全候选平均秩的线性增益，与原论文数值不可直接比较。
+**English** | [简体中文](README.zh-CN.md)
+
+Saved rankings are re-evaluated without rerunning the model. NDCG uses linear gain from full-universe average ranks and is not directly comparable with the thesis values.
 
 | experiment | spearman | recall@3 | recall@5 | recall@8 | ndcg@3 | ndcg@5 | ndcg@8 |
 | --- | --- | --- | --- | --- | --- | --- | --- |

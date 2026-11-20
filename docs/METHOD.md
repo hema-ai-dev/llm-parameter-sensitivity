@@ -1,39 +1,41 @@
-# 实验方法与指标
+# Method and metrics
 
-## 参数分组与扰动
+**English** | [简体中文](METHOD.zh-CN.md)
 
-实现针对 Hugging Face 的 GPT-2 结构：`wte/wpe`、`h[i]`、`attn`、`mlp`。Embedding 包含词嵌入与位置嵌入，Block 包括其内部全部参数，Attention／FFN 仅取对应子模块。LayerNorm 没有作为独立细粒度候选，因此细粒度单元不是 Block 参数的完全分解。
+## Parameter groups and perturbations
 
-GPT-2 的词嵌入和输出头共享权重：扰动词嵌入同时改变输出投影。因此观察到的 embedding 效应不能只归因于输入表示。组大小不同也影响梯度范数和绝对高斯噪声的总能量；当前没有做按参数数量归一化，应视作组级响应而非单参数重要性。
+The implementation targets Hugging Face GPT-2: `wte/wpe`, `h[i]`, `attn`, and `mlp`. Embeddings include token and position embeddings. A block group includes all parameters in that block; attention and FFN groups contain only their respective submodules. LayerNorm is not a separate fine-grained candidate, so fine-grained groups do not completely partition block parameters.
 
-加性扰动为 `theta' = theta + epsilon * N(0, I)`；缩放扰动为 `theta' = theta * (1 + epsilon * N(0, I))`。同一配置用多个独立 seed 重复；每次扰动后通过 `finally` 恢复参数，评估期间关闭 dropout，不更新参数。命令行默认基准扰动从10000开始、校准从20000开始，避免直接复用基准扰动方向。
+GPT-2 ties token embeddings and output-head weights. Perturbing token embeddings also changes the output projection; the embedding effect cannot be attributed exclusively to input representations. Group size affects gradient norms and the total energy of absolute Gaussian perturbations. Scores are not normalized by parameter count and describe group-level responses rather than per-parameter importance.
 
-## 数据与性能测量
+Additive perturbation uses `theta' = theta + epsilon * N(0, I)`; multiplicative perturbation uses `theta' = theta * (1 + epsilon * N(0, I))`. Each configuration is repeated with multiple seeds. Parameters are restored in a `finally` block after every perturbation; dropout is disabled and no training updates are performed. CLI seeds start at 10000 for baseline perturbations and 20000 for calibration, avoiding direct reuse of reference perturbation directions.
 
-WikiText-2 非空文本按 seed 打乱源索引，tokenize、截断并右补齐，排除不足两个有效 token 的文本。保存源索引、数据集指纹和子集文件哈希。不同子集仍可能重叠，跨数据实验应显式检查源索引并使用独立 split／数据来源。
+## Data and performance measurements
 
-next-token 标签仅在相邻输入和目标位置均有效时参与损失：`mask[:, :-1] & mask[:, 1:]`。真实 EOS 仍参与统计；pad 身份由 attention_mask 决定。PPL 为全体有效 token 的平均 NLL 取指数，始终按 token 汇总，不平均 batch PPL。
+Nonempty WikiText-2 source indices are shuffled with a fixed seed. Text is tokenized, truncated, and right-padded; examples with fewer than two valid tokens are excluded. Source indices, dataset fingerprint, and a subset-file hash are saved. Different subsets may overlap; cross-data experiments should check source indices and use independent splits or data sources.
 
-同时保存有符号 ΔPPL、ΔNLL 与有效位置 Top-1 翻转率。保留有符号均值是为了明确延续历史论文的基准定义，并不表示其是唯一正确的敏感性定义。对称零均值扰动可能发生抵消；未来如用绝对变化或其他响应定义，应重新生成、命名基准，不能混用。
+A next-token target contributes to loss only if both adjacent input and target positions are valid: `mask[:, :-1] & mask[:, 1:]`. Genuine EOS tokens count; padding is identified by `attention_mask`. Perplexity is the exponential of mean NLL over **all valid tokens**, not the arithmetic mean of batch perplexities.
 
-原始实现中 JS 指标的 Top-K 支持集合存在重复及聚合问题；当前整理版本暂不输出 JS，避免沿用未经校验的定义。
+Measurements include signed ΔPPL, ΔNLL, and the Top-1 prediction flip rate at valid positions. Signed means explicitly preserve the historical thesis reference definition; they are not the only possible definition of sensitivity. Symmetric zero-mean perturbations can cancel. An absolute-response or alternative definition needs a newly generated, clearly named baseline.
 
-## 梯度代理与校准
+The original Top-K JS approximation had duplicate-support and aggregation issues. The refactored implementation does not emit JS rather than carry forward an unchecked definition.
 
-在 eval 模式下保留梯度，每个 batch 只反向一次，再对所有组汇总 L2 梯度范数，以有效 token 数加权平均。这减少了按组重复反向计算；但是否实际比全量扰动更快，需要真实设备与同等质量预算实验，不能只由算法结构推断。
+## Gradient proxy and calibration
 
-粗到细模式先选最高分的若干 Block，然后在候选 Block 内重新计算 Attention／FFN 分数，再校准其中前 M 个单元。默认校准重复3次的 API、命令行默认5次，配置均保存在输出中。校准使用多个扰动响应的有符号 ΔPPL 均值。
+Gradients remain enabled in evaluation mode. Each batch performs one backward pass; L2 gradient norms are then aggregated for every group and averaged with valid-token weights. This removes repeated backward passes per group. Practical speed advantages still require real-device comparisons at comparable ranking quality and budgets.
 
-融合为负的加权名次：`-(alpha * proxy_rank + (1-alpha) * calibration_rank)`。分数相同用平均秩；未校准单元的 calibration_rank 为 `候选数 + 校准数 + 10`，延续原算法的候选优先策略。这会偏向先前选中的候选，不能发现初筛已经漏掉的区域。alpha=1完全依赖代理，alpha=0完全依赖校准名次。
+Coarse-to-fine mode selects the highest-scoring blocks, recomputes attention/FFN proxy scores inside them, and calibrates the top M candidates. Calibration defaults to three repeats in the Python API and five in the CLI; configurations record the choice. Calibration scores are mean signed ΔPPL across repeats.
 
-## 排序评价
+Rank fusion uses `-(alpha * proxy_rank + (1-alpha) * calibration_rank)`. Tied scores use average ranks. Uncalibrated units receive calibration rank `candidate_count + calibrated_count + 10`, retaining the original candidate-prioritization policy. This favors previously selected candidates and cannot recover regions already missed by screening. With calibration enabled, alpha=1 uses only proxy ranks and alpha=0 only calibration ranks.
 
-- 所有 ID 统一；默认要求预测与基准集合完全相同，集合不一致直接报错。
-- 粗到细模式显式允许候选子集。Recall／NDCG面对同类型的完整基准集合计算，未入选单元不能计为命中。Spearman只对选中单元计算，字段名为 `spearman_selected`，不能当作全局排序一致性。
-- Spearman使用平均秩处理并列；常数向量的相关系数记为 null。
-- Recall@K 的真值和预测 Top-K 并列均按 canonical unit name 打破，结果明确记录这一策略。K超过真值单元数时分母使用实际单元数。
-- NDCG采用全基准集合平均秩作为固定非负 relevance，使用线性增益 `rel/log2(position+1)`，不随K重新定义 relevance。它与历史代码的Top-K局部指数增益不同，绝对数值不可直接比较。
+## Ranking evaluation
 
-## 成本记录
+- Identifiers are normalized. By default, predicted and reference sets must match exactly; a mismatch raises an error.
+- Coarse-to-fine mode explicitly permits a candidate subset. Recall/NDCG use the full reference universe of matching unit types, so unscreened units cannot count as hits. Spearman is conditional on selected units, named `spearman_selected`, and must not be interpreted as global agreement.
+- Spearman averages tied ranks; correlation with a constant vector is null.
+- Top-K reference and prediction ties are broken by canonical unit name; this policy is recorded. When K exceeds reference size, recall uses the actual reference size as its denominator.
+- NDCG uses full-universe average ranks as fixed nonnegative relevance, with linear gain `rel/log2(position+1)`. Relevance does not change with K. Historical code instead used Top-K-specific exponential gain, so absolute values are not directly comparable.
 
-每阶段记录同步设备后的运行秒数、前向 batch 数和反向 batch 数；子集哈希、有效样本数、软件与设备配置同时保存。阶段时间不含模型下载／加载。当前尚未提供显存峰值或多次计时的统计分布，也未在同等排序质量下验证速度优势。
+## Cost recording
+
+Each stage records device-synchronized elapsed seconds and forward/backward batch counts. Subset hashes, example counts, software versions, and device information are also saved. Stage timing excludes model downloading/loading. Peak memory, repeated timing distributions, and speed comparisons at matched ranking quality have not been established.

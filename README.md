@@ -1,59 +1,61 @@
 # LLM Parameter Sensitivity
 
-**基于 GPT-2 的参数扰动与梯度代理敏感性分析。** 本项目整理自马赫的本科毕业论文《基于参数扰动的大语言模型敏感性分析研究》，研究不同结构参数受到微小扰动时，语言模型性能和预测行为如何变化，以及能否通过梯度代理与少量扰动校准减少定位成本。
+**English** | [简体中文](README.zh-CN.md)
 
-项目包含经过整理的实验实现、历史测量数据、统一口径的历史排序复算，以及离线运行的小型 GPT-2 流程验证。主要研究对象为 GPT-2 Small 和 WikiText-2，结论范围限于已提供的实验。
+**Parameter perturbation and gradient-based sensitivity analysis for GPT-2.** This project organizes Ma He's undergraduate thesis experiments on how small changes to structural parameter groups affect model predictions, and whether gradient proxies with limited perturbation calibration can reduce the cost of locating sensitive groups.
 
-> **结果状态：** 本仓库整理已有本科毕业成果。历史数据来自原始实验，统一口径复算基于已有排序；代码修正与验证另有记录。历史数据不作为修正后实现的实验验证，现有材料也没有证明校准稳定优于纯代理基线。重跑整套论文实验不属于本次材料整理范围。
+The repository includes a refactored implementation, archived measurements, consistently re-evaluated historical rankings, and an offline tiny-GPT-2 validation workflow. The main research setting is **GPT-2 Small and WikiText-2**.
 
-[English overview](docs/OVERVIEW_EN.md) · [实验方法](docs/METHOD.md) · [历史数据与局限](docs/RESULTS.md) · [验证记录](docs/VALIDATION.md)
+> **Result status:** Historical measurements and re-evaluated rankings are distinct from validation of the refactored implementation. The available results do not establish that calibration consistently outperforms proxy-only ranking. This release organizes existing undergraduate research; rerunning the entire thesis is outside its scope.
 
-## 研究流程
+[Method](docs/METHOD.md) · [Results and limitations](docs/RESULTS.md) · [Validation](docs/VALIDATION.md) · [Thesis background](docs/THESIS.md)
+
+## Research workflow
 
 ```mermaid
 flowchart LR
-    A[固定验证子集] --> B[按结构划分参数]
-    B --> C[全量显式扰动基准]
-    B --> D[共享梯度代理评分]
-    D --> E[候选 Block 内 Attention 与 FFN 评分]
-    E --> F[少量真实扰动校准]
-    F --> G[融合排序]
-    C --> H[统一候选集合评价]
+    A[Fixed validation subset] --> B[Structural parameter groups]
+    B --> C[Exhaustive perturbation baseline]
+    B --> D[Shared gradient proxy scoring]
+    D --> E[Attention and FFN scoring in candidate blocks]
+    E --> F[Limited perturbation calibration]
+    F --> G[Rank fusion]
+    C --> H[Evaluation over an explicit candidate universe]
     G --> H
 ```
 
-- 扰动：加性高斯噪声与逐元素缩放噪声，单次只作用于一个参数单元。
-- 单元：嵌入层、Transformer Block、Attention、FFN；嵌入层编号统一为 `embedding:0`。
-- 测量：有效 token 的平均 NLL、PPL、ΔPPL、ΔNLL 和 Top-1 预测翻转率。
-- 定位：梯度范数初筛 → 可选细粒度评分 → 少量扰动校准 → 名次融合。
+- **Perturbations:** additive Gaussian noise and elementwise multiplicative noise, applied to one group at a time.
+- **Groups:** embeddings, Transformer blocks, attention modules, and FFNs. Embeddings use `embedding:0`.
+- **Measurements:** valid-token mean NLL, perplexity, signed ΔPPL, ΔNLL, and the Top-1 prediction flip rate.
+- **Localization:** gradient-norm screening, optional fine-grained scoring, limited perturbation calibration, and rank fusion.
 
-## 已有结果说明什么
+## What the existing results show
 
-![历史排序复算](docs/figures/historical_comparison.png)
+![Re-evaluated historical rankings](docs/figures/historical_comparison.png)
 
-下表来自已有 `final_rank.csv` 的统一复算，使用相同的13个单元和有符号 ΔPPL 均值基准。Spearman 对并列分数使用平均秩，Top-K 并列按单元名称打破。它评估历史排序，不代表修复后模型实验的结果。
+This table re-evaluates saved `final_rank.csv` scores against the same **13-unit** reference ranking, defined by mean signed ΔPPL. Spearman uses average ranks for tied scores; Top-K ties are broken by canonical unit name. These are historical-ranking evaluations, not new model experiments with the corrected implementation.
 
-| 历史设置 | Spearman | Recall@3 | Recall@5 |
+| Historical setting | Spearman | Recall@3 | Recall@5 |
 | --- | ---: | ---: | ---: |
-| 梯度范数代理 | 0.659 | 0.667 | 1.000 |
-| 线性代理 | 0.643 | 0.667 | 0.800 |
-| 校准 α=0.2 | 0.412 | 0.333 | 0.800 |
-| 校准 α=0.5 | 0.626 | 0.333 | 0.800 |
-| 校准 α=0.8 | 0.613 | 0.667 | 1.000 |
+| Gradient-norm proxy | 0.659 | 0.667 | 1.000 |
+| Linear proxy | 0.643 | 0.667 | 0.800 |
+| Calibration α=0.2 | 0.412 | 0.333 | 0.800 |
+| Calibration α=0.5 | 0.626 | 0.333 | 0.800 |
+| Calibration α=0.8 | 0.613 | 0.667 | 1.000 |
 
-校准存在排序质量取舍，不能从这些结果推出普遍优势。完整数值、输入哈希和指标定义见 [复算文件](results/reanalysis/README.md)。
+Calibration introduces ranking trade-offs; these results do not demonstrate a general advantage. See the [reanalysis files](results/reanalysis/README.md) for full metrics, input hashes, and the metric definition.
 
-![历史扰动变异](docs/figures/historical_variability.png)
+![Variability in historical perturbation measurements](docs/figures/historical_variability.png)
 
-在 ε=1e-4 的历史测量中，多个单元的有符号 ΔPPL 均值小于重复实验的标准差。这里的误差条表示样本标准差，不能理解为置信区间，也不能直接把均值排序称为可靠的参数重要性真值。
+At ε=1e-4, several groups have mean signed ΔPPL smaller than the standard deviation across repeats. Error bars show **sample standard deviation**, not confidence intervals. The mean ranking should not automatically be treated as reliable ground truth for parameter importance.
 
-## 快速开始
+## Quick start
 
-推荐使用独立的 Python 3.11 或3.12环境。下列命令均从仓库根目录执行，适用于 PowerShell 和常见 Unix shell。
+Use an isolated Python environment; Python 3.11 or 3.12 is recommended. Run these commands from the repository root in PowerShell or a typical Unix shell. See [Validation](docs/VALIDATION.md) for environments actually tested.
 
-### 只查看并复算历史排序
+### Re-evaluate historical rankings
 
-不需要 GPU、PyTorch、模型下载或 WikiText 数据下载。
+No GPU, PyTorch installation, model download, or WikiText download is needed.
 
 ```sh
 python -m pip install -e .
@@ -61,11 +63,11 @@ python -m llm_sensitivity.cli analyze-history --out runs/history
 python -m unittest discover -s tests -p test_ranking.py -v
 ```
 
-重新生成展示图需要 `python -m pip install -e ".[plots]"`，然后运行 `python scripts/plot_history.py`。绘图脚本读取已提交的 `results/reanalysis`；先复算到该目录即可同步更新图表数据。
+To regenerate the figures, install `python -m pip install -e ".[plots]"` and run `python scripts/plot_history.py`. The plotting script reads the committed `results/reanalysis` directory; re-evaluate into that directory first to refresh its data.
 
-### 验证完整代码路径
+### Validate the model workflow
 
-安装 CPU 版 PyTorch 后安装实验依赖。CUDA 用户应按 [PyTorch 官方安装说明](https://pytorch.org/get-started/locally/) 选择对应构建。
+Install CPU PyTorch followed by the experiment dependencies. CUDA users should select the appropriate build using the [official PyTorch instructions](https://pytorch.org/get-started/locally/).
 
 ```sh
 python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
@@ -74,11 +76,11 @@ python -m unittest discover -s tests -v
 python scripts/smoke_test.py --out runs/smoke
 ```
 
-Smoke test 使用随机初始化的两层 GPT-2 和人工 token，依次运行全细粒度扰动基准、粗到细代理、校准和全候选召回评价。它不下载模型，不衡量语言理解能力，也不能替代真实数据复现。
+The smoke test uses a randomly initialized two-layer GPT-2 and artificial tokens. It exercises the full fine-grained perturbation baseline, coarse-to-fine scoring, calibration, and full-universe recall evaluation. It downloads no model and validates execution rather than language-model quality.
 
-### 运行 GPT-2 与 WikiText-2 实验
+### Run GPT-2 / WikiText-2 experiments
 
-首次运行需要联网下载模型和数据；权重和缓存不包含在仓库中。
+The first run requires network access to download the model and dataset. Pretrained weights and caches are not distributed here.
 
 ```sh
 python -m llm_sensitivity.cli prepare --samples 1000 --max-length 128 --seed 42 --out data/validation.pt
@@ -87,36 +89,38 @@ python -m llm_sensitivity.cli locate --subset data/validation.pt --out runs/prox
 python -m llm_sensitivity.cli locate --subset data/validation.pt --out runs/calibrated --truth runs/baseline/metrics.csv --max-batches 20 --calibrate 6 --alpha 0.5
 ```
 
-细粒度端到端对比需要全细粒度基准，避免只在筛选后的集合内评价召回率：
+For end-to-end fine-grained evaluation, generate a baseline over **all** fine-grained units so recall also accounts for units missed during screening:
 
 ```sh
 python -m llm_sensitivity.cli baseline --subset data/validation.pt --out runs/fine-baseline --units "block_attn:all,block_ffn:all" --runs 5
 python -m llm_sensitivity.cli locate --subset data/validation.pt --out runs/fine-calibrated --truth runs/fine-baseline/metrics.csv --max-batches 20 --coarse-to-fine --top-blocks 4 --calibrate 6
 ```
 
-模型参数可使用 `--model 本地模型目录 --local-files-only`；子集提前生成后，baseline／locate 均可离线运行。`prepare --local-files-only` 只控制 tokenizer，本地数据缓存的离线行为由 datasets 的设置控制。
+Use `--model path/to/local-checkpoint --local-files-only` for local weights. Once the subset is prepared, `baseline` and `locate` can run offline. For `prepare`, `--local-files-only` controls only the tokenizer; dataset-cache offline behavior is controlled separately by `datasets` settings.
 
-真实实验可能耗时较长。先使用 `--max-batches 2 --runs 1` 检查流程；不要把此小样本检查作为论文结果。定位阶段和基准阶段的样本预算应完整记录，所有输出目录必须为空以保留每次运行记录。
+Real-data experiments may take substantially longer than the smoke test. Start with `--max-batches 2 --runs 1` to check execution, and do not present that small check as a thesis result. Record sample budgets for the locator and reference baseline. Each run requires an empty output directory to preserve previous records.
 
-## 文件结构
+## Repository layout
 
 ```text
-src/llm_sensitivity/   参数单元、扰动、梯度代理、排序与统一 CLI
-scripts/              GPT-2 离线验证、历史图表生成
-tests/                padding、PPL、参数恢复、共享梯度与排序集合检查
-results/historical/   原始毕业实验的精选数值文件及来源哈希
-results/reanalysis/   统一口径复算，和历史文件分开保存
-docs/                 方法、局限、验证与论文项目说明
+src/llm_sensitivity/   Grouping, perturbations, gradient proxy, ranking, and CLI
+scripts/              Offline GPT-2 validation and historical plotting
+tests/                Padding, PPL, restoration, shared gradients, and ranking checks
+results/historical/   Selected original experiment records and provenance hashes
+results/reanalysis/   Consistent re-evaluation, separate from historical metrics
+docs/                 Method, limitations, validation, and thesis background
 ```
 
-## 实现边界与可选扩展
+The main documentation is in English. Each main page links to its corresponding Simplified Chinese version.
 
-当前实现保留了按组扰动和梯度范数代理的研究主线，修正了已发现的损失掩码、指标对齐、dropout和细粒度输出问题；详见 [整理记录](docs/CHANGES.md)。当前 CLI 不包含参数冻结训练入口，历史冻结结果仅作为探索材料保留。
+## Implementation scope and optional extensions
 
-如继续开展研究，可以使用统一实现重新比较真实数据结果、增加随机种子和跨样本重复、记录运行成本，或扩展到其他模型与数据集。这些是可选研究方向，不是展示现有本科项目的必要条件。现阶段的结果展示限于已有材料，不声称已验证跨模型泛化或普遍加速。
+The refactored implementation retains group perturbations and gradient-norm proxies while correcting loss masking, evaluation alignment, dropout control, and fine-grained output. See the [change record](docs/CHANGES.md). The current CLI does not include a freezing-training entry point; historical freezing results remain exploratory records.
 
-## 署名与材料范围
+Optional future work includes new real-data comparisons, additional seeds and sample repeats, cost measurements, and other model families or datasets. These are not requirements for presenting the existing undergraduate project. Cross-model generalization and universal speedups are not established.
 
-论文作者：马赫。项目源自本科毕业研究，原始学校归档材料、学号、评审表、签名、其他同学材料、第三方论文副本和模型权重均未纳入此仓库。论文内容概述见 [项目说明](docs/THESIS.md)。
+## Attribution and material scope
 
-模型、数据与依赖遵循各自条款。本整理版本没有替作者选择开放源代码许可证；当前授权状态和引用建议见 [RIGHTS.md](RIGHTS.md)。
+Thesis author: **Ma He (马赫)**. Original university records, student identifiers, review forms, signatures, other students' materials, third-party paper copies, and pretrained weights are excluded. See the [thesis background](docs/THESIS.md).
+
+Models, datasets, and dependencies remain subject to their respective terms. No open-source license has been selected on the author's behalf; see [RIGHTS.md](RIGHTS.md).
